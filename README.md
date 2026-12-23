@@ -27,7 +27,7 @@ To test another build:
 EMACS=/path/to/emacs ./CVE-2026-155801-ses/check.sh
 ```
 
-Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the test itself did not work. For the manual steps, root cause and screenshots, open the folder for each CVE.
+Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the test itself did not work. For a step-by-step PoC example with screenshots, and the root cause, open the folder for each CVE.
 
 ## Test results
 
@@ -38,6 +38,10 @@ Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the te
 | 31.1 | Vulnerable | Vulnerable |
 | master before the fix (`8539588b0d8a`) | Vulnerable | Vulnerable |
 | `emacs-31` branch with both fixes (`f1fee829`) | Fixed | Fixed |
+
+Both checks on the fixed build. It reports itself as 31.2 because it was built from the `emacs-31` branch, ahead of the release:
+
+![Fixed build](docs/fixed-version-check.png)
 
 ## What to do
 
