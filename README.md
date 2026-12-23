@@ -87,6 +87,16 @@ Both checks on the fixed build. It reports itself as 31.2 because it was built f
 | 19 Dec | CVE IDs assigned by Red Hat |
 | 22 Dec | Fixes pushed and [announced on oss-security](https://www.openwall.com/lists/oss-security/2026/12/22/21) |
 
+## References
+
+| | CVE-2026-155801 | CVE-2026-155802 |
+|---|---|---|
+| Red Hat advisory | [Important, CVSS 7.8](https://access.redhat.com/security/cve/cve-2026-155801) | [Important, CVSS 7.8](https://access.redhat.com/security/cve/cve-2026-155802) |
+| CVE record | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-155801) | [cve.org](https://www.cve.org/CVERecord?id=CVE-2026-155802) |
+| Fix commit | [`f1fee829`](https://github.com/emacs-mirror/emacs/commit/f1fee8291127b090046e3c2f3b442ecd15334ae8) | [`25a99b0a`](https://github.com/emacs-mirror/emacs/commit/25a99b0a22335e7b66263a0fb64f353e4dbb1b8e) |
+
+Announcement for both: [oss-security, 22 December 2026](https://www.openwall.com/lists/oss-security/2026/12/22/21)
+
 ## Credits
 
 - **Discovery:** Harsh Banshpal
