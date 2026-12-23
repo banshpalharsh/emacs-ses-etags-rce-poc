@@ -12,6 +12,35 @@ Proof of concept for **CVE-2026-155801** and **CVE-2026-155802**, found and repo
 > [!WARNING]
 > Use this only on systems you own, preferably in a throwaway VM. Opening `budget.ses` in a vulnerable Emacs runs its payload. The payloads are harmless: they only write the output of `id` (and `date`) to a file.
 
+## PoC example
+
+**Full walkthrough with a screenshot for every step: [poc-example/README.md](poc-example/README.md)**
+
+### CVE-2026-155801: open a file, code runs
+
+```bash
+emacs -Q -nw CVE-2026-155801-ses/budget.ses
+```
+
+No key was pressed. The mode line shows the payload's text, and a second terminal shows the output of `id`:
+
+![SES exploit](poc-example/ses/step-3-result.png)
+
+### CVE-2026-155802: press `M-.`, code runs
+
+```bash
+./CVE-2026-155802-etags-regen/make_repo.sh /tmp/etags-regen-poc
+emacs -Q -nw /tmp/etags-regen-poc/victim/main.c
+```
+
+Put the cursor on `helper` in line 3 and press `M-.`. The shell runs parts of the file name as commands:
+
+![etags-regen exploit](poc-example/etags-regen/step-3-after-M-dot.png)
+
+The command's output is now in a new file:
+
+![etags-regen result](poc-example/etags-regen/step-4-result.png)
+
 ## Quick check
 
 Linux only. Needs `bash`, `git`, `emacs`, `etags`, and `script` from util-linux.
@@ -27,7 +56,7 @@ To test another build:
 EMACS=/path/to/emacs ./CVE-2026-155801-ses/check.sh
 ```
 
-Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the test itself did not work. For a step-by-step PoC example with screenshots, and the root cause, open the folder for each CVE.
+Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the test itself did not work. The root cause of each bug is explained in its CVE folder.
 
 ## Test results
 
@@ -41,7 +70,7 @@ Each script prints `VULNERABLE` or `NOT VULNERABLE`, or `INCONCLUSIVE` if the te
 
 Both checks on the fixed build. It reports itself as 31.2 because it was built from the `emacs-31` branch, ahead of the release:
 
-![Fixed build](docs/fixed-version-check.png)
+![Fixed build](poc-example/fixed-version-check.png)
 
 ## What to do
 
