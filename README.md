@@ -1,6 +1,6 @@
-# GNU Emacs: two arbitrary code execution vulnerabilities
+# CVE-2026-155801 and CVE-2026-155802 PoC: GNU Emacs arbitrary code execution exploit
 
-Proof of concept for **CVE-2026-155801** and **CVE-2026-155802**, found and reported by [Harsh Banshpal](https://github.com/banshpalharsh).
+Proof of concept (PoC) exploits for **CVE-2026-155801** (code execution when opening a crafted SES file) and **CVE-2026-155802** (command injection through file names in etags-regen) in GNU Emacs, found and reported by [Harsh Banshpal](https://github.com/banshpalharsh).
 
 | CVE | Component | Trigger | Affected | Fix |
 |---|---|---|---|---|

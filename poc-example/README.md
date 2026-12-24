@@ -1,4 +1,4 @@
-# PoC example: step by step
+# CVE-2026-155801 and CVE-2026-155802 exploit walkthrough: step by step
 
 Recorded on **Emacs 31.1** (vulnerable), on Linux, as a normal user named `victim`. Every step has the command, what to look for and a screenshot.
 
